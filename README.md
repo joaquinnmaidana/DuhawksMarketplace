@@ -21,7 +21,7 @@ Duhawks Marketplace is a student marketplace prototype designed for Loras Colleg
 1. Clone or download the repository from https://github.com/joaquinnmaidana/DuhawksMarketplace.
 2. Extract the files if downloaded as a ZIP. Keep the `assets` folder and HTML files together.
 3. Open a terminal in the project folder and run `python -m http.server 8000` (Python 3 required), or use the Live Server extension in VS Code.
-4. Visit http://localhost:8000/ in a browser.
+4. Visit local host in a browser.
 
 No package installation or API key is required. Internet access is needed for Bootstrap, Bootstrap Icons, and the weather API.
 
@@ -36,20 +36,18 @@ No package installation or API key is required. Internet access is needed for Bo
 ## Features and How to Use Them
 
 | Feature | How to use it |
-| --- | --- |
-| Homepage | Browse categories and featured products. |
-| Search | Enter a product name or select a suggested keyword. |
-| Product results | Filter by maximum price or sort by price. |
-| Saved items | Select Save on a product and open Saved in the navigation. |
-| Shopping cart | Select Add to Cart and open Cart to see selected items. |
-| Campus pickup weather | View Dubuque weather on the homepage or select Refresh to request updated data. |
-| Responsive navigation | Use the bottom navigation to move between pages on different screen sizes. |
+
+ Homepage : Browse categories and featured products. 
+ Search : Enter a product name or select a suggested keyword. 
+ Product results : Filter by maximum price or sort by price. 
+ Saved items : Select Save on a product and open Saved in the navigation. 
+ Shopping cart : Select Add to Cart and open Cart to see selected items. 
+ Campus pickup weather : View Dubuque weather on the homepage or select Refresh to request updated data. 
+ Responsive navigation: Use the bottom navigation to move between pages on different screen sizes. 
 
 Cart and saved items persist in the same browser. Product illustrations are representative, not seller photographs. The website is a frontend prototype; real transactions, accounts, messaging, and checkout are not implemented.
 
 ## Project Structure
-
-```text
 index.html          Homepage and weather
 search.html         Search and suggested keywords
 category.html       Product results, saved items, and cart
@@ -57,7 +55,7 @@ assets/css/         Custom styles
 assets/js/          Marketplace logic and API integration
 assets/images/      Product illustrations
 README.md           Project documentation
-```
+
 
 ## Testing
 
