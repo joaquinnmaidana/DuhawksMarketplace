@@ -18,7 +18,8 @@ const SAMPLE_PRODUCTS = [
         name: "Small bookshelf",
         price: 17.99,
         category: "Storage",
-        emoji: "📚",
+        image: "assets/images/bookshelf.svg",
+        alt: "Wooden bookshelf with three shelves and books",
         condition: "Used - Good"
     },
     {
@@ -26,7 +27,8 @@ const SAMPLE_PRODUCTS = [
         name: "Shelf desk",
         price: 43.49,
         category: "House",
-        emoji: "🪑",
+        image: "assets/images/shelf-desk.svg",
+        alt: "Wooden desk with an upper shelf",
         condition: "Used - Good"
     },
     {
@@ -34,7 +36,8 @@ const SAMPLE_PRODUCTS = [
         name: "Working table",
         price: 29.00,
         category: "House",
-        emoji: "🛠️",
+        image: "assets/images/working-table.svg",
+        alt: "Wooden work table with a rectangular top",
         condition: "Used - Fair"
     },
     {
@@ -42,7 +45,8 @@ const SAMPLE_PRODUCTS = [
         name: "Desk lamp",
         price: 12.50,
         category: "House",
-        emoji: "💡",
+        image: "assets/images/desk-lamp.svg",
+        alt: "Desk lamp with a yellow shade",
         condition: "Used - Good"
     },
     {
@@ -50,7 +54,8 @@ const SAMPLE_PRODUCTS = [
         name: "Cooking utensils set",
         price: 15.00,
         category: "Kitchen",
-        emoji: "🍳",
+        image: "assets/images/utensils.svg",
+        alt: "Kitchen utensils in a holder",
         condition: "Used - Good"
     },
     {
@@ -58,7 +63,8 @@ const SAMPLE_PRODUCTS = [
         name: "Introductory textbook",
         price: 24.00,
         category: "Books",
-        emoji: "📖",
+        image: "assets/images/textbook.svg",
+        alt: "Purple hardcover textbook",
         condition: "Used - Good"
     },
     {
@@ -66,7 +72,8 @@ const SAMPLE_PRODUCTS = [
         name: "Storage bins",
         price: 9.00,
         category: "Storage",
-        emoji: "🗃️",
+        image: "assets/images/storage-bins.svg",
+        alt: "Two stacked storage bins",
         condition: "Used - Good"
     },
     {
@@ -74,7 +81,8 @@ const SAMPLE_PRODUCTS = [
         name: "Area carpet",
         price: 35.00,
         category: "House",
-        emoji: "🧶",
+        image: "assets/images/carpet.svg",
+        alt: "Patterned area rug",
         condition: "Used - Fair"
     }
 ];
@@ -84,36 +92,39 @@ const SAMPLE_PRODUCTS = [
    2. API INTEGRATION
 */
 
-// Testing a connection to a public API.
-// For now, the marketplace uses sample products.
-
+// Load current weather for campus pickups.
 async function initializeApi() {
+    const status = document.getElementById("weather-status");
+    const button = document.getElementById("weather-refresh");
+    if (!status) return;
+
+    button.disabled = true;
+    status.textContent = "Loading Dubuque weather…";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
 
     try {
-
         const response = await fetch(
-            "https://jsonplaceholder.typicode.com/posts/1"
+            "https://api.open-meteo.com/v1/forecast?latitude=42.50&longitude=-90.67&current=temperature_2m,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago",
+            { signal: controller.signal }
         );
-
-        if (!response.ok) {
-            throw new Error("API response unavailable");
+        if (!response.ok) throw new Error("Weather unavailable");
+        const { current } = await response.json();
+        if (!current || !Number.isFinite(current.temperature_2m) || !Number.isFinite(current.wind_speed_10m)) {
+            throw new Error("Missing weather data");
         }
-
-        const data = await response.json();
-
-        console.info(
-            "Demo API connected; sample record:",
-            data.id
-        );
-
+        const code = current.weather_code;
+        const conditions = code === 0 ? "Clear" : code <= 3 ? "Cloudy" :
+            code <= 48 ? "Fog" : code <= 57 ? "Drizzle" : code <= 67 ? "Rain" :
+            code <= 77 ? "Snow" : code <= 82 ? "Rain showers" :
+            code <= 86 ? "Snow showers" : code >= 95 ? "Thunderstorms" : "Unknown conditions";
+        status.textContent = `${Math.round(current.temperature_2m)}°F · ${conditions} · Wind ${Math.round(current.wind_speed_10m)} mph`;
     } catch (error) {
-
-        console.info(
-            "Demo API unavailable; local listings remain usable."
-        );
-
+        status.textContent = "Weather is temporarily unavailable. You can still browse listings or try Refresh.";
+    } finally {
+        clearTimeout(timeout);
+        button.disabled = false;
     }
-
 }
 
 
@@ -160,16 +171,11 @@ const writeList = (key, items) => {
 
 const productCard = (p) => `
 
-    <div class="col-6 col-md-4">
+    <div class="col-12 col-sm-6 col-md-4">
 
         <article class="product-card">
 
-            <div
-                class="product-art"
-                aria-label="Product image placeholder"
-            >
-                ${p.emoji}
-            </div>
+            <img class="product-art" src="${p.image}" alt="${p.alt}" width="320" height="200">
 
             <div class="product-info">
 
@@ -189,6 +195,7 @@ const productCard = (p) => `
 
                     <button
                         class="btn btn-purple small-btn"
+                        aria-label="Add ${p.name} to cart"
                         data-action="cart"
                         data-id="${p.id}"
                     >
@@ -197,10 +204,11 @@ const productCard = (p) => `
 
                     <button
                         class="btn btn-outline-secondary small-btn"
+                        aria-label="Save ${p.name}"
                         data-action="save"
                         data-id="${p.id}"
                     >
-                        ♡ Save
+                        <i class="bi bi-heart" aria-hidden="true"></i> Save
                     </button>
 
                 </div>
@@ -371,6 +379,7 @@ function renderCategory() {
 document.addEventListener("DOMContentLoaded", () => {
 
     initializeApi();
+    document.getElementById("weather-refresh")?.addEventListener("click", initializeApi);
     updateLists();
     renderCategory();
 
@@ -475,6 +484,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Change the button text after clicking.
 
+        button.setAttribute("aria-label", `${key === "duhawks-cart" ? "Added to cart" : "Saved"}: ${SAMPLE_PRODUCTS.find(p => p.id === id).name}`);
         button.textContent =
             key === "duhawks-cart"
                 ? "Added ✓"
