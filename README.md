@@ -1,10 +1,10 @@
 # Duhawks Marketplace
 
- - Project Description and Purpose
+ # Project Description and Purpose
 
 Duhawks Marketplace is a student marketplace prototype designed for Loras College. Its purpose is to help students find affordable secondhand items, reduce waste, and make exchanging products on campus easier. The website currently uses sample listings to demonstrate the marketplace experience.
 
-- Technologies Used
+# Technologies Used
 
 - HTML5: semantic page structure and accessible content.
 - CSS3: custom Loras-inspired styling, Flexbox, and responsive media queries.
@@ -15,7 +15,7 @@ Duhawks Marketplace is a student marketplace prototype designed for Loras Colleg
 - Open-Meteo API: displays current model-based weather for Dubuque, Iowa.
 - Git, GitHub, and GitHub Pages: version control and static website hosting.
 
-- Setup Instructions
+# Setup Instructions
 
 1. Clone or download the repository from https://github.com/joaquinnmaidana/DuhawksMarketplace.
 2. Extract the files if downloaded as a ZIP. Keep the assets folder and HTML files together.
@@ -24,7 +24,7 @@ Duhawks Marketplace is a student marketplace prototype designed for Loras Colleg
 
 No package installation or API key is required. Internet access is needed for Bootstrap, Bootstrap Icons, and the weather API.
 
-- Deployment Instructions
+# Deployment Instructions
 
 1. Upload the project files to the root of the GitHub repository.
 2. Commit the changes with a descriptive message.
@@ -32,7 +32,7 @@ No package installation or API key is required. Internet access is needed for Bo
 4. Select Deploy from a branch, then select main and / (root) and save.
 5. After deployment, visit https://joaquinnmaidana.github.io/DuhawksMarketplace/ and verify that the pages and resources load.
 
-- Features and How to Use Them
+# Features and How to Use Them
 
  Homepage : Browse categories and featured products. 
  Search : Enter a product name or select a suggested keyword. 
@@ -44,7 +44,7 @@ No package installation or API key is required. Internet access is needed for Bo
 
 Cart and saved items persist in the same browser. Product illustrations are representative, not seller photographs. The website is a frontend prototype; real transactions, accounts, messaging, and checkout are not implemented.
 
-- Project Structure
+# Project Structure
 index.html          Homepage and weather
 search.html         Search and suggested keywords
 category.html       Product results, saved items, and cart
@@ -54,11 +54,11 @@ assets/images/      Product illustrations
 README.md           Project documentation
 
 
-- Testing
+# Testing
 
 Check all navigation links, search, filters, sorting, cart, saved items, and weather refresh. Reload the page to check saved data. Use Chrome device preview at 390 x 844, 768 x 1024, and 1440 x 900. Check keyboard navigation, image alternative text, and color contrast with Lighthouse. Verify the deployed website separately.
 
-- Potential Future Improvements
+# Potential Future Improvements
 
 - Add Loras student accounts and email verification.
 - Allow students to create, edit, and remove their own listings with real photographs.
@@ -67,6 +67,6 @@ Check all navigation links, search, filters, sorting, cart, saved items, and wea
 - Add secure checkout or a way to mark items as sold.
 - Expand product categories and filtering options.
 
-- Author
+# Author
 
 Joaquin Maidana Borjas — Loras College
