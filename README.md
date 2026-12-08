@@ -18,7 +18,7 @@ Duhawks Marketplace is a student marketplace prototype designed for Loras Colleg
 - Setup Instructions
 
 1. Clone or download the repository from https://github.com/joaquinnmaidana/DuhawksMarketplace.
-2. Extract the files if downloaded as a ZIP. Keep the `assets` folder and HTML files together.
+2. Extract the files if downloaded as a ZIP. Keep the assets folder and HTML files together.
 3. Open a terminal in the project folder and run `python -m http.server 8000` (Python 3 required), or use the Live Server extension in VS Code.
 4. Visit local host in a browser.
 
@@ -29,7 +29,7 @@ No package installation or API key is required. Internet access is needed for Bo
 1. Upload the project files to the root of the GitHub repository.
 2. Commit the changes with a descriptive message.
 3. Open repository Settings > Pages.
-4. Select Deploy from a branch, then select `main` and `/ (root)` and save.
+4. Select Deploy from a branch, then select main and / (root) and save.
 5. After deployment, visit https://joaquinnmaidana.github.io/DuhawksMarketplace/ and verify that the pages and resources load.
 
 - Features and How to Use Them
