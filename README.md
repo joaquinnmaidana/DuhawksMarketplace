@@ -13,7 +13,6 @@ Duhawks Marketplace is a student marketplace prototype designed for Loras Colleg
 - JavaScript: event-driven search, filtering, sorting, and cart and saved-item functionality.
 - LocalStorage: stores cart and saved items in the current browser.
 - Open-Meteo API: displays current model-based weather for Dubuque, Iowa.
-- SVG: local product illustrations.
 - Git, GitHub, and GitHub Pages: version control and static website hosting.
 
 ## Setup Instructions
