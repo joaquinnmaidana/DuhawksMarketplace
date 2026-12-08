@@ -1,6 +1,6 @@
 # Duhawks Marketplace
 
-## Project Description and Purpose
+ - Project Description and Purpose
 
 Duhawks Marketplace is a student marketplace prototype designed for Loras College. Its purpose is to help students find affordable secondhand items, reduce waste, and make exchanging products on campus easier. The website currently uses sample listings to demonstrate the marketplace experience.
 
