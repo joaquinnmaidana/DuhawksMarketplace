@@ -34,7 +34,7 @@ No package installation or API key is required. Internet access is needed for Bo
 
 - Features and How to Use Them
 
-| Feature | How to use it |
+ Features and How to use it 
 
  Homepage : Browse categories and featured products. 
  Search : Enter a product name or select a suggested keyword. 
