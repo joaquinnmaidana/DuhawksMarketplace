@@ -21,8 +21,7 @@ Duhawks Marketplace is a student marketplace prototype designed for Loras Colleg
 2. Extract the files if downloaded as a ZIP. Keep the assets folder and HTML files together.
 3. Open a terminal in the project folder and run python -m http.server 8000 (Python 3 required), or use the Live Server extension in VS Code.
 4. Visit local host in a browser.
-
-No package installation or API key is required. Internet access is needed for Bootstrap, Bootstrap Icons, and the weather API.
+(No package installation or API key is required. Internet access is needed for Bootstrap, Bootstrap Icons, and the weather API.)
 
 # Deployment Instructions
 
